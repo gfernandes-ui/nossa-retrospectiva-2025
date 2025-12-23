@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa Retrospectiva 2025 - Nosso ano de muito amor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff5f5;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+        .fade-in {
+            animation: fadeIn 1.5s ease-in forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .heart {
+            position: absolute;
+            color: #feb2b2;
+            animation: float 4s ease-in infinite;
+            z-index: 0;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(255, 182, 193, 0.4);
+        }
+        .polaroid {
+            background: white;
+            padding: 12px 12px 40px 12px;
+            border-radius: 4px;
+            transition: transform 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: scale(1.02) rotate(0deg) !important;
+            z-index: 20;
+        }
+        section {
+            transition: opacity 0.8s ease;
+        }
+        .cover-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 8px 20px rgba(251, 113, 133, 0.3);
+            object-fit: cover;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-pink-50 min-h-screen">
+
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none"></div>
+
+    <!-- 1. Seção de Abertura (Capa) -->
+    <section id="intro" class="relative z-10 flex flex-col items-center justify-center text-center p-6 h-screen w-full bg-white">
+        <h1 class="text-6xl cursive text-pink-600 mb-6 fade-in">Nosso 2025</h1>
+        
+        <!-- FOTO DE CAPA AQUI -->
+        <div class="fade-in" style="animation-delay: 0.3s;">
+            <img data-src="https://drive.google.com/file/d/1l-oJ_HV7BTuU2pann731Y64Cnrp4xawV/view?usp=sharing" class="cover-photo drive-img" alt="Nossa Foto">
+        </div>
+
+        <p class="text-gray-500 mb-8 fade-in text-lg" style="animation-delay: 0.6s;">365 dias de amor em cada detalhe...</p>
+        
+        <button onclick="startJourney()" class="bg-pink-500 text-white px-10 py-4 rounded-full font-semibold shadow-xl hover:bg-pink-600 transition-all transform hover:scale-105 active:scale-95 fade-in" style="animation-delay: 1s;">
+            Iniciar Retrospectiva ❤️
+        </button>
+    </section>
+
+    <!-- 2. Conteúdo Principal (Mural) -->
+    <section id="content" class="hidden relative z-10 w-full max-w-2xl mx-auto p-4 flex flex-col items-center py-10">
+        
+        <header class="text-center mb-12">
+            <h2 class="text-4xl cursive text-pink-500">Cada capítulo deste ano...</h2>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 w-full" id="mural">
+            <!-- Janeiro -->
+            <div class="fade-in">
+                <div class="polaroid card-shadow transform -rotate-3">
+                    <img data-src="https://drive.google.com/file/d/1uGucrP4uI_zJlUclIPE4Kv5CvNes4hyb/view?usp=sharing" class="w-full h-64 object-cover rounded-sm mb-2 drive-img" alt="Janeiro">
+                    <p class="cursive text-center text-2xl text-pink-700">Janeiro</p>
+                    <p class="text-xs text-center text-gray-400">Onde nosso ano começou e já começamos com nossa comida favorita</p>
+                </div>
+            </div>
+
+            <!-- Fevereiro -->
+            <div class="fade-in" style="animation-delay: 0.1s;">
+                <div class="polaroid card-shadow transform rotate-2">
+                    <img data-src="https://drive.google.com/file/d/15RqVmMtWIe0XwFZ1HIsoFtkI4H8i2AlZ/view?usp=sharing" class="w-full h-64 object-cover rounded-sm mb-2 drive-img" alt="Fevereiro">
+                    <p class="cursive text-center text-2xl text-pink-700">Fevereiro</p>
+                    <p class="text-xs text-center text-gray-400">Mês do amor, carinho e seu aniversário</p>
+                </div>
+            </div>
+
+            <!-- Março -->
+            <div class="fade-in" style="animation-delay: 0.2s;">
+                <div class="polaroid card-shadow transform -rotate-1">
+                    <img data-src="https://drive.google.com/file/d/1n-9V0ArGD9V8S8HYGVep4VYmlL2T11lK/view?usp=sharing" class="w-full h-64 object-cover rounded-sm mb-2 drive-img" alt="Março">
+                    <p class="cursive text-center text-2xl text-pink-700">Março</p>
+                    <p class="text-xs text-center text-gray-400">Momentos inesqueciveis juntos</p>
+                </div>
+            </div>
+
+            <!-- Abril -->
+            <div class="fade-in" style="animation-delay: 0.3s;">
+                <div class="polaroid card-shadow transform rotate-3">
+                    <img data-src="https://drive.google.com/file/d/1x81LxXNt3VQ-f0uOc-p24kUBTS8GedPk/view?usp=sharing" class="w-full h-64 object-cover rounded-sm mb-2 drive-img" alt="Abril">
+                    <p class="cursive text-center text-2xl text-pink-700">Abril</p>
+                    <p class="text-xs text-center text-gray-400">Nosso mês, nossa história e nosso amor</p>
+                </div>
+            </div>
+
+            <!-- Maio -->
+            <div class="fade-in" style="animation-delay: 0.4s;">
+                <div class="polaroid card-shadow transform -rotate-2">
+                    <img data-src="https://drive.google.com/file/d/1Qhv1FmyHToMBoVT9-EsnaGT8HmY0TVTO/view?usp=sharing" class="w-full h-64 object-cover rounded-sm mb-2 drive-img" alt="Maio">
+                    <p class="cursive text-center text-2xl text-pink-700">Maio</p>
+                    <p class="text-xs text-center text-gray-400">Nossas brincadeiras, momentos ùnicos e especiais</p>
+                </div>
+            </div>
+
+            <!-- Junho -->
+            <div class="fade-in" style="animation-delay: 0.5s;">
+                <div class="polaroid card-shadow transform rotate-1">
+                    <img data-src="https://drive.google.com/file/d/1AlOV5HNMor3CFwppxiopBuhGgIEYX3Fd/view?usp=sharing" class="w-full h-64 object-cover rounded-sm mb-2 drive-img" alt="Junho">
+                    <p class="cursive text-center text-2xl text-pink-700">Junho</p>
+                    <p class="text-xs text-center text-gray-400">Seu beijo, seu carinho e seu amor</p>
+                </div>
+            </div>
+
+            <!-- Julho -->
+            <div class="fade-in" style="animation-delay: 0.6s;">
+                <div class="polaroid card-shadow transform -rotate-3">
+                    <img data-src="https://drive.google.com/file/d/1CAev0qAjdhD9FvjoGnbu7d7l-a1zdYtd/view?usp=sharing" class="w-full h-64 object-cover rounded-sm mb-2 drive-img" alt="Julho">
+                    <p class="cursive text-center text-2xl text-pink-700">Julho</p>
+                    <p class="text-xs text-center text-gray-400">Aventuras de inverno e mais uma vez comendo japa juntos</p>
+                </div>
+            </div>
+
+            <!-- Agosto -->
+            <div class="fade-in" style="animation-delay: 0.7s;">
+                <div class="polaroid card-shadow transform rotate-2">
+                    <img data-src="https://drive.google.com/file/d/1MmHy5kqLtKFogRi16-QZRZykgxA2RO-c/view?usp=sharing" class="w-full h-64 object-cover rounded-sm mb-2 drive-img" alt="Agosto">
+                    <p class="cursive text-center text-2xl text-pink-700">Agosto</p>
+                    <p class="text-xs text-center text-gray-400">Nossas aventuras</p>
+                </div>
+            </div>
+
+            <!-- Setembro -->
+            <div class="fade-in" style="animation-delay: 0.8s;">
+                <div class="polaroid card-shadow transform -rotate-1">
+                    <img data-src="https://drive.google.com/file/d/1J5TuEn1ErMrkeDAQIPiYBArb2axH0tQX/view?usp=sharing" class="w-full h-64 object-cover rounded-sm mb-2 drive-img" alt="Setembro">
+                    <p class="cursive text-center text-2xl text-pink-700">Setembro</p>
+                    <p class="text-xs text-center text-gray-400">Sempre estarei com você</p>
+                </div>
+            </div>
+
+            <!-- Outubro -->
+            <div class="fade-in" style="animation-delay: 0.9s;">
+                <div class="polaroid card-shadow transform rotate-3">
+                    <img data-src="https://drive.google.com/file/d/1BtbL_wWw7_9Hb5E_uTYGj66GXn2j46E_/view?usp=sharing" class="w-full h-64 object-cover rounded-sm mb-2 drive-img" alt="Outubro">
+                    <p class="cursive text-center text-2xl text-pink-700">Outubro</p>
+                    <p class="text-xs text-center text-gray-400">Nossos passeios em Marília</p>
+                </div>
+            </div>
+
+            <!-- Novembro -->
+            <div class="fade-in" style="animation-delay: 1s;">
+                <div class="polaroid card-shadow transform -rotate-2">
+                    <img data-src="https://drive.google.com/file/d/1IAGWENockidTpMlyMpb-_17-My3Z831o/view?usp=sharing" class="w-full h-64 object-cover rounded-sm mb-2 drive-img" alt="Novembro">
+                    <p class="cursive text-center text-2xl text-pink-700">Novembro</p>
+                    <p class="text-xs text-center text-gray-400">Nossos restaurantes caros sem o 10%</p>
+                </div>
+            </div>
+
+            <!-- Dezembro -->
+            <div class="fade-in" style="animation-delay: 1.1s;">
+                <div class="polaroid card-shadow transform rotate-1">
+                    <img data-src="https://drive.google.com/file/d/1CuD6aADHwMkHAwsWe3N7OwS7HK57RsLe/view?usp=sharing" class="w-full h-64 object-cover rounded-sm mb-2 drive-img" alt="Dezembro">
+                    <p class="cursive text-center text-2xl text-pink-700">Dezembro</p>
+                    <p class="text-xs text-center text-gray-400">Nossa viagem e nossos momentos</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-20 mb-10 text-center">
+            <button onclick="goToThanks()" class="bg-pink-500 text-white px-10 py-4 rounded-full font-semibold shadow-xl hover:bg-pink-600 transition-all">
+                Continuar... ❤️
+            </button>
+        </div>
+    </section>
+
+    <!-- 3. Seção de Agradecimento -->
+    <section id="thanks" class="hidden relative z-10 w-full max-w-xl mx-auto p-6 flex flex-col items-center justify-center min-h-screen text-center">
+        <div class="fade-in">
+            <h2 class="text-4xl cursive text-pink-600 mb-8">Obrigado por tudo!</h2>
+            
+            <div class="bg-white p-4 rounded-3xl shadow-2xl mb-8 transform hover:scale-105 transition-transform">
+                <img data-src="https://drive.google.com/file/d/1BfJ3CuO2RhWC9bWohO1DBEQwIc_pHhRu/view?usp=sharing" class="w-full h-auto max-h-[500px] object-cover rounded-2xl drive-img" alt="Agradecimento">
+            </div>
+
+            <p class="text-gray-700 text-lg leading-relaxed mb-10">
+                Cada segundo de 2025 foi especial porque eu tive você ao meu lado. <br>
+                Obrigado por ser minha parceira, minha melhor amiga e meu grande amor. <br>
+                Sou grato por cada risada e por cada momento que construímos juntos.
+            </p>
+
+            <button id="gift-trigger" onclick="revealGift()" class="bg-gradient-to-r from-pink-400 to-rose-500 text-white px-10 py-5 rounded-full font-bold shadow-2xl animate-bounce">
+                Tenho algo para você ✨
+            </button>
+        </div>
+    </section>
+
+    <!-- Modal da Surpresa -->
+    <div id="gift-modal" class="fixed inset-0 bg-white/95 z-50 flex flex-col items-center justify-center p-8 hidden text-center">
+        <div class="fade-in">
+            <h2 class="text-4xl cursive text-pink-600 mb-8">Para o meu grande amor...</h2>
+            <div class="p-8 border-4 border-dashed border-pink-300 rounded-3xl bg-pink-50 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-pink-300"></div>
+                <p class="text-pink-600 text-sm uppercase tracking-widest font-bold mb-4">Presente Especial</p>
+                <h3 class="text-5xl cursive text-pink-700 py-6">Vale Nanoblading</h3>
+                <p class="text-gray-500 text-sm mt-4 leading-relaxed">
+                    Para a mulher que já tem o olhar e sorriso mais lindo do mundo: <br>
+                    um presente para realçar ainda mais a sua beleza. <br>
+                    Feliz Natal, meu amor!
+                </p>
+            </div>
+            <p class="mt-10 text-gray-600 italic max-w-sm mx-auto">
+                "Que em 2026 continuemos escrevendo nossa história com a mesma intensidade de 2025."
+            </p>
+            <button onclick="closeGift()" class="mt-12 text-pink-400 underline underline-offset-4 font-semibold">Recomeçar jornada</button>
+        </div>
+    </div>
+
+    <footer id="footer" class="hidden py-8 text-center text-gray-400 text-sm">
+        <p>Feito com ❤️ para você</p>
+    </footer>
+
+    <script>
+        function formatDriveUrl(url) {
+            if (url.includes('drive.google.com')) {
+                let id = "";
+                if (url.includes('id=')) {
+                    id = url.split('id=')[1].split('&')[0];
+                } else {
+                    id = url.split('/d/')[1].split('/')[0];
+                }
+                return `https://lh3.googleusercontent.com/d/${id}`;
+            }
+            return url;
+        }
+
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            if (!container) return;
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = Math.random() > 0.5 ? '❤️' : '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        setInterval(createHeart, 400);
+
+        // Processa as imagens de uma seção específica
+        function processImages(sectionId) {
+            document.querySelectorAll(`${sectionId ? '#' + sectionId : ''} .drive-img`).forEach(img => {
+                const dataSrc = img.getAttribute('data-src');
+                if (dataSrc && dataSrc !== 'null' && !dataSrc.includes('LINK_DA_FOTO')) {
+                    img.src = formatDriveUrl(dataSrc);
+                }
+            });
+        }
+
+        // Processa a imagem da capa logo ao carregar a página
+        window.onload = () => {
+            processImages('intro');
+        };
+
+        function startJourney() {
+            // Processa links das fotos do mural
+            processImages('content');
+
+            const intro = document.getElementById('intro');
+            const content = document.getElementById('content');
+            const footer = document.getElementById('footer');
+            
+            intro.classList.add('opacity-0');
+            setTimeout(() => {
+                intro.style.display = 'none';
+                content.style.display = 'flex';
+                footer.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 800);
+        }
+
+        function goToThanks() {
+            // Processa a foto de agradecimento
+            processImages('thanks');
+
+            const content = document.getElementById('content');
+            const thanks = document.getElementById('thanks');
+            
+            content.classList.add('opacity-0');
+            setTimeout(() => {
+                content.style.display = 'none';
+                thanks.style.display = 'flex';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 800);
+        }
+
+        function revealGift() {
+            const modal = document.getElementById('gift-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            for(let i=0; i<50; i++) {
+                setTimeout(createHeart, i * 30);
+            }
+        }
+
+        function closeGift() {
+            location.reload(); 
+        }
+    </script>
+</body>
+</html>
